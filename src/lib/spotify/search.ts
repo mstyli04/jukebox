@@ -22,7 +22,9 @@ export async function searchAlbums(query: string): Promise<SpotifyAlbumSummary[]
   const url = new URL("https://api.spotify.com/v1/search");
   url.searchParams.set("q", query);
   url.searchParams.set("type", "album");
-  url.searchParams.set("limit", "20");
+  // Spotify's docs say up to 50, but apps without extended quota get a 400
+  // "Invalid limit" above 10 in practice (verified live, not documented).
+  url.searchParams.set("limit", "10");
 
   const res = await fetchSpotifyWithBackoff(url, {
     headers: { Authorization: `Bearer ${token}` },
