@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { upsertRating } from "@/db/queries/ratings";
+import { isValidRating } from "@/lib/ratings-validation";
 
 export async function POST(req: NextRequest) {
   const { userId } = await auth();
@@ -15,7 +16,7 @@ export async function POST(req: NextRequest) {
     review?: string;
   };
 
-  if (!albumId || typeof rating !== "number" || rating < 0.5 || rating > 5) {
+  if (!albumId || !isValidRating(rating)) {
     return NextResponse.json({ error: "Invalid albumId or rating" }, { status: 400 });
   }
 
