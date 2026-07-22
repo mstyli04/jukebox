@@ -13,20 +13,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <html lang="en">
         <body>
           <header className="site-header">
-            <Link href="/" className="site-header__logo">
-              Jukebox
-            </Link>
-            <nav className="site-header__nav">
-              <Show when="signed-in">
-                <Link href="/search">Search</Link>
-                <Link href="/crate">My Crate</Link>
-                <Link href="/recommendations">Recommendations</Link>
-                <UserButton />
-              </Show>
-              <Show when="signed-out">
-                <SignInButton />
-              </Show>
-            </nav>
+            <div className="site-header__inner">
+              <Link href="/" className="site-header__logo">
+                Jukebox
+              </Link>
+              <nav className="site-header__nav">
+                <Show when="signed-in">
+                  <Link href="/search">Search</Link>
+                  <Link href="/crate">My Crate</Link>
+                  <Link href="/recommendations">Recommendations</Link>
+                  <UserButton />
+                </Show>
+                <Show when="signed-out">
+                  <SignInButton />
+                </Show>
+              </nav>
+            </div>
           </header>
           {children}
         </body>
