@@ -1,0 +1,71 @@
+.crate {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 60px 40px;
+}
+
+.item {
+  position: relative;
+  width: 90px;
+  height: 180px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.35s ease, width 0.35s ease;
+  transform-origin: bottom center;
+  display: block;
+}
+
+.item:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.item:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.itemActive {
+  transform: translateY(-40px) rotate(0deg) scale(1.15) !important;
+  width: 220px;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: #2b2621;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+.vinyl {
+  position: absolute;
+  top: 10%;
+  left: 100%;
+  width: 0;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c99a52 0 8%, #161311 9% 100%);
+  opacity: 0;
+  transition: width 0.35s ease, opacity 0.35s ease;
+}
+
+.itemActive .vinyl {
+  width: 140%;
+  opacity: 1;
+}
+
+.meta {
+  position: absolute;
+  bottom: -70px;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  color: #f2ece1;
+  font-size: 13px;
+}
+
+.itemActive .meta {
+  opacity: 1;
+}
