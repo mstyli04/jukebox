@@ -1,8 +1,6 @@
 import { db } from "@/db/client";
 import { albums } from "@/db/schema";
 import { getUserRatings } from "@/db/queries/ratings";
-import { upsertAlbum } from "@/db/queries/albums";
-import { searchAlbums } from "@/lib/spotify/search";
 import { rankCandidates, type RatedAlbum, type CandidateAlbum } from "./score";
 
 const TOP_GENRE_COUNT = 3;
@@ -32,13 +30,6 @@ export async function getRecommendationsForUser(userId: string) {
 
   if (userRatings.length === 0) {
     return [];
-  }
-
-  const topGenres = topGenresFromRatings(userRatings);
-
-  for (const genre of topGenres) {
-    const results = await searchAlbums(genre);
-    await Promise.all(results.map(upsertAlbum));
   }
 
   const allAlbums = await db.select().from(albums);

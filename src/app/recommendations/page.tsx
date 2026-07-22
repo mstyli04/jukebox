@@ -7,7 +7,16 @@ export default async function RecommendationsPage() {
   const { userId } = await auth();
   if (!userId) redirect("/sign-in");
 
-  const recommended = await getRecommendationsForUser(userId);
+  let recommended: Awaited<ReturnType<typeof getRecommendationsForUser>>;
+  let loadError = false;
+  try {
+    recommended = await getRecommendationsForUser(userId);
+  } catch (err) {
+    console.error("Failed to load recommendations:", err);
+    recommended = [];
+    loadError = true;
+  }
+
   const albums: CrateAlbum[] = recommended.map((a) => ({
     id: a.id,
     title: a.title,
@@ -20,7 +29,9 @@ export default async function RecommendationsPage() {
   return (
     <main className="recommendations-page">
       <h1>Recommended for you</h1>
-      {albums.length === 0 ? (
+      {loadError ? (
+        <p>Couldn&apos;t reach the catalog, try again.</p>
+      ) : albums.length === 0 ? (
         <p>Rate a few albums first, and we&apos;ll start recommending things you might like.</p>
       ) : (
         <Crate albums={albums} />
