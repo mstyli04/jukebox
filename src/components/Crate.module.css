@@ -2,7 +2,7 @@
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  padding: 60px 40px;
+  padding: 60px 40px 110px;
 }
 
 .item {
@@ -11,9 +11,10 @@
   height: 180px;
   flex-shrink: 0;
   cursor: pointer;
-  transition: transform 0.35s ease, width 0.35s ease;
+  transition: transform 0.35s ease, width 0.35s ease, margin-right 0.35s ease;
   transform-origin: bottom center;
   display: block;
+  z-index: 1;
 }
 
 .item:nth-child(odd) {
@@ -25,8 +26,10 @@
 }
 
 .itemActive {
-  transform: translateY(-40px) rotate(0deg) scale(1.15) !important;
+  transform: translateY(-32px) rotate(0deg);
   width: 220px;
+  margin-right: 90px;
+  z-index: 10;
 }
 
 .cover {
@@ -36,28 +39,41 @@
   background-position: center;
   background-color: #2b2621;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  z-index: 2;
 }
 
 .vinyl {
   position: absolute;
-  top: 10%;
-  left: 100%;
+  top: 14%;
+  left: 96%;
   width: 0;
-  height: 80%;
+  height: 72%;
   border-radius: 50%;
-  background: radial-gradient(circle, #c99a52 0 8%, #161311 9% 100%);
+  background:
+    radial-gradient(circle, #14100d 0 2%, transparent 2.6%),
+    radial-gradient(circle, var(--accent) 0 7%, transparent 7.6%),
+    repeating-radial-gradient(circle, #2b2119 0px, #2b2119 2px, #382a1d 3px, #382a1d 4px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
   opacity: 0;
   transition: width 0.35s ease, opacity 0.35s ease;
+  z-index: 1;
 }
 
 .itemActive .vinyl {
-  width: 140%;
+  width: 130px;
   opacity: 1;
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .meta {
   position: absolute;
-  bottom: -70px;
+  top: 100%;
+  margin-top: 14px;
   left: 0;
   right: 0;
   opacity: 0;
