@@ -37,7 +37,13 @@ describe("searchAlbums", () => {
       .mockResolvedValueOnce({
         ok: true,
         json: async () => ({
-          artists: [{ id: "artist1", genres: ["dream pop", "shoegaze"] }],
+          toptags: {
+            tag: [
+              { name: "dream pop", count: 100, url: "https://www.last.fm/tag/dream+pop" },
+              { name: "shoegaze", count: 80, url: "https://www.last.fm/tag/shoegaze" },
+            ],
+            "@attr": { artist: "Halide Moon" },
+          },
         }),
       });
 

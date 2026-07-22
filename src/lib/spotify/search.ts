@@ -1,4 +1,5 @@
 import { getSpotifyToken, fetchSpotifyWithBackoff } from "./client";
+import { getArtistTags } from "@/lib/lastfm/client";
 
 export type SpotifyAlbumSummary = {
   spotifyId: string;
@@ -37,16 +38,15 @@ export async function searchAlbums(query: string): Promise<SpotifyAlbumSummary[]
   const data = await res.json();
   const items: SpotifySearchItem[] = data.albums?.items ?? [];
 
-  const artistGenresByArtistId = await fetchArtistGenres(
-    items.map((item) => item.artists[0]?.id).filter((id): id is string => Boolean(id)),
-    token
+  const artistGenresByArtistName = await fetchArtistGenres(
+    items.map((item) => item.artists[0]?.name).filter((name): name is string => Boolean(name))
   );
 
   return items.map((item) => ({
     spotifyId: item.id,
     title: item.name,
     artist: item.artists.map((a) => a.name).join(", "),
-    artistGenres: artistGenresByArtistId[item.artists[0]?.id] ?? [],
+    artistGenres: artistGenresByArtistName[item.artists[0]?.name] ?? [],
     coverUrl: item.images?.[0]?.url ?? null,
     releaseYear: item.release_date
       ? parseInt(item.release_date.slice(0, 4), 10)
@@ -55,25 +55,14 @@ export async function searchAlbums(query: string): Promise<SpotifyAlbumSummary[]
 }
 
 async function fetchArtistGenres(
-  artistIds: string[],
-  token: string
+  artistNames: string[]
 ): Promise<Record<string, string[]>> {
-  const uniqueIds = [...new Set(artistIds)];
-  if (uniqueIds.length === 0) return {};
+  const uniqueNames = [...new Set(artistNames)];
+  if (uniqueNames.length === 0) return {};
 
-  const result: Record<string, string[]> = {};
-  for (let i = 0; i < uniqueIds.length; i += 50) {
-    const batch = uniqueIds.slice(i, i + 50);
-    const url = new URL("https://api.spotify.com/v1/artists");
-    url.searchParams.set("ids", batch.join(","));
-    const res = await fetchSpotifyWithBackoff(url, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    if (!res.ok) continue;
-    const data = await res.json();
-    for (const artist of data.artists ?? []) {
-      if (artist) result[artist.id] = artist.genres ?? [];
-    }
-  }
-  return result;
+  const tagsByName = await Promise.all(
+    uniqueNames.map(async (name) => [name, await getArtistTags(name)] as const)
+  );
+
+  return Object.fromEntries(tagsByName);
 }
